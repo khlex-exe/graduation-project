@@ -1,0 +1,548 @@
+/* ===================== DESIGN TOKENS ===================== */
+:root {
+  --bg: #15171b;          /* charcoal, not pure black */
+  --surface: #1d2025;     /* card background */
+  --surface-hover: #262a31;
+  --border: #2c3038;
+  --text: #ededee;
+  --text-muted: #8f949c;
+  --accent: #f2a93b;      /* headlight amber */
+  --accent-dim: #6b5227;
+
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  /* no background color here on purpose — the fixed video is the page background now.
+     if the video fails to load, this falls back to plain black/white, which is fine. */
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ===================== WHOLE-PAGE BACKGROUND VIDEO ===================== */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 2rem;
+  /* background: rgba(21, 23, 27, 0.85); */
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo i { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.4rem;
+}
+
+/* ===================== HERO ===================== */
+/* merged into one block — was previously split across two separate .hero
+   rules earlier in the file, which silently overrode each other */
+.hero {
+  position: relative;
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  max-width: 14ch;
+  line-height: 1.05;
+}
+
+.hero p {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  max-width: 42ch;
+  font-size: 1.05rem;
+}
+
+.hero-btn {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #15171b;
+  font-weight: 600;
+  padding: 0.85rem 1.6rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.hero-btn:hover { transform: translateY(-2px); }
+
+/* ===================== GARAGE / CAR GRID ===================== */
+.garage {
+  padding: 4rem 2rem;
+}
+
+.garage-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.garage-heading h2 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+#garage-btn {
+  min-width: 125px; /* was a fixed width; longer option text like "SUPERCAR" needs room to grow */
+  background-color: var(--text-muted);
+  color: rgb(19, 19, 19);
+  text-align: center;
+  text-align-last: center;
+  /* padding-left: 40px; */
+  transition-behavior: allow-discrete;
+  
+
+}
+
+/* opt this select into the new stylable mode */
+/* #garage-btn,
+#garage-btn::picker(select) {
+  appearance: base-select;
+} */
+
+/* style + animate the dropdown panel itself */
+#garage-btn::picker(select) {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  
+}
+
+/* when it's open, fade/slide it in */
+#garage-btn:open::picker(select) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* style each option row */
+#garage-btn option {
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--text);
+  
+}
+
+#garage-btn option:checked {
+  background: var(--accent-dim);
+  
+}
+
+.btn-span {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  justify-content: flex-end;
+  
+}
+
+.garage-heading span {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.car-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s allow-discrete;
+}
+
+.heart-btn{
+  width: 40px;
+  height: 40px;
+  position: relative;
+  top: 10px;
+  right: 10px;
+  border-radius: 7px;
+  border: 1px transparent;
+  color: red;
+  /* background: linear-gradient(to right , var(--bg) ,var(--surface-hover)); */
+
+}
+.heart-btn { color: var(--text-muted); }
+.heart-btn .bi-heart-fill { color: red; }
+
+.heart-btn i {
+  transition: transform 0.15s ease;
+}
+.heart-btn i.bi-heart-fill {
+  transform: scale(1.15);
+}
+
+.btn-spacing{
+  display: flex;
+  justify-content: space-between;
+}
+
+
+
+.car-card.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+@starting-style {
+  .car-card {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.car-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.car-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.car-info {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.car-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* license-plate-style tag: a small automotive detail instead of a generic badge */
+.car-plate {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--bg);
+  background: var(--text);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+.price{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.price p {
+
+  margin: 0; /* prevents each <p>'s own default spacing from adding extra gaps */
+}
+
+.price p:nth-child(2){
+  color: var(--text);
+}
+
+/* .car-meta {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+} */
+
+/* ===================== FOOTER ===================== */
+footer {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  /* background-color: #121417; */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(50px);
+}
+
+
+
+
+
+/* ===================== MODAL ===================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;                      /* shorthand for top/right/bottom/left: 0 */
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;          /* can't be clicked while hidden */
+  transition: opacity 0.2s ease;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  max-width: 1000px;
+  max-height: 85vh;
+  overflow-y: auto;
+  width: 100%;
+  position: relative;
+  transform: translateY(16px);
+  transition: transform 0.2s ease;
+
+  /* NEW: stack children vertically so the button can self-center */
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-box a
+ {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  background-color: var(--text-muted);
+  color: var(--surface-hover);
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 10px 60px;
+  width: auto;
+
+  /* NEW: center it under the .info block instead of the magic 230px */
+  align-self: center;
+  margin: 15px 0 7px;
+
+  border: 1px solid var(--border);
+}
+.info{
+  display: flex;
+  
+}
+.modal-overlay.active .modal-box {
+  transform: translateY(0);
+}
+
+.modal-box img {
+  width: 60%;
+  /* aspect-ratio: 15 / 14; */
+  object-fit: cover;
+  border-radius: 0 8px 20px 10px;
+}
+
+.modal-content {
+   margin: 24px;              /* was 80px */
+  padding: 1.2rem 1.4rem 1.5rem;
+  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center; /* ← This makes your multi-line descriptions center properly */
+}
+
+
+.modal-content h3{
+  padding-bottom: 16px;      
+  font-size:xx-large;
+
+}
+.modal-content span,
+.modal-content p {  /* ← Added the class here so it doesn't accidentally make all prices/text on your site huge */
+  font-size: larger;
+}
+
+.info2{
+  padding-bottom:25px ;
+}
+
+.modal-desc {
+  margin-top: 0.7rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.btns{
+  display: flex;
+  /* justify-content: space-around; */
+   justify-content: center; 
+   /* align-items: center; */
+   gap: 80px; 
+}
+.btns button{
+  position: relative;
+  top: 17px;
+
+}
+.btns button:hover{
+  cursor: pointer;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* ===================== MOBILE ===================== */
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .garage { padding: 3rem 1.2rem; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-box {
+    width: 92%;
+    max-width: 400px;
+    height: auto;
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    text-align: center;
+  }
+
+  .info {
+    flex-direction: column;
+  }
+
+  .modal-box img {
+    width: 100%;
+    max-height: 200px;
+    border-radius: 0;
+  }
+
+  .modal-content {
+    padding: 1rem;
+  }
+
+  .modal-content h3 {
+    font-size: 1.5rem;
+    padding-bottom: 12px;
+  }
+
+  .modal-content > * {
+    max-width: 100%;
+  }
+
+  .btn-span {
+    gap: 12px;
+  }
+}

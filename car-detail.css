@@ -1,0 +1,235 @@
+/* ===================== CAR-DETAIL PAGE ===================== */
+/* Reuses --bg, --surface, --border, --text, --text-muted, --accent,
+   --font-heading, --font-body from project.css — link project.css
+   BEFORE this file in car-detail.html so those tokens exist. */
+
+body {
+  background-color: var(--bg);
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 500px;
+  overflow: hidden;
+  padding: 0; /* overrides project.css .hero padding — image fills the section instead */
+  display: block;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* dark gradient so white/light text stays readable over any photo */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0) 75%
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 5rem;
+  left: 2rem;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.hero-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.hero-content p {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ===================== SHARED: REVEAL / VIDEO / MODEL SECTIONS ===================== */
+.video-section,
+.model-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 4rem 2rem;
+}
+
+.reveal-video,
+.reveal-model {
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 30px;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(40px);
+  transition: opacity 1s ease, filter 1s ease, transform 1s ease;
+}
+
+.reveal-video.in-view,
+.reveal-model.in-view {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ===================== MODEL SECTION ===================== */
+.model-section {
+  position: relative;
+}
+
+.model-label {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+}
+
+model-viewer.reveal-model {
+  width: 60%;
+  height: 500px;
+  background-color: var(--surface);
+}
+
+@media (max-width: 640px) {
+  model-viewer.reveal-model {
+    width: 100%;
+  }
+}
+
+/* ===================== SPECS SECTION ===================== */
+.specs-section {
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.specs-box {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.specs-box h3 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.specs-box ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.specs-box ul li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+
+
+[hidden] { display: none !important; } /* so display:flex/grid below can't override hidden */
+
+.buy { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+
+.btn-purchase, .btn-rent {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.6rem; border-radius: 6px;
+  font: 600 0.95rem var(--font-body);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, filter 0.2s ease;
+}
+.btn-purchase { background: var(--accent); color: #15171b; border: 1px solid var(--accent); }
+.btn-rent     { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+.btn-purchase:hover, .btn-rent:hover { transform: translateY(-2px); }
+.btn-purchase:hover { filter: brightness(1.1); }
+.btn-rent:hover { background: var(--accent-dim); }
+.btn-purchase:active, .btn-rent:active { transform: translateY(0); }
+.btn-purchase:focus-visible, .btn-rent:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* ---- dialog ---- */
+#dealDialog {
+  margin: auto; /* your * { margin: 0 } reset removes the dialog's default centering */
+  width: min(420px, 92vw); padding: 0;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+#dealDialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+#dealForm, #dealDone { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+#dealDone { align-items: center; text-align: center; }
+#dealDone i { font-size: 3rem; color: var(--accent); }
+#dealDialog h3 { font-family: var(--font-heading); font-size: 1.5rem; }
+.deal-summary { color: var(--text-muted); }
+.deal-total { font-weight: 600; color: var(--accent); }
+#rentFields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+#dealDialog label {
+  display: flex; flex-direction: column; gap: 0.3rem;
+  font-size: 0.75rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+#dealDialog input {
+  padding: 0.6rem 0.7rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font: inherit; color-scheme: dark;
+}
+#dealDialog input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.deal-close { position: absolute; top: 0.7rem; right: 0.7rem; background: none; border: none; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+
+
+
+
+
+.specs-box ul li strong {
+  color: var(--text);
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.specs-box .modal-desc {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .specs-box ul {
+    grid-template-columns: 1fr;
+  }
+}
