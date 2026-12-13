@@ -1,9 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Garage</title>
+<meta property="og:title" content="The Garage — Interactive Automotive Showcase">
+<meta property="og:description" content="Multi-page automotive showcase built with HTML5, CSS3 Grid, and Vanilla JavaScript featuring 3D models, videos, category filtering, favorites, and buy/rent booking.">
+<meta property="og:image" content="https://khlex-exe.github.io/graduation-project/preview.png">
+<meta property="og:url" content="https://khlex-exe.github.io/graduation-project/">
+<meta name="twitter:card" content="summary_large_image">
 
 <!-- Two font families: Oswald for headings (industrial/automotive feel),
      Inter for body text (clean and readable). -->
@@ -18,7 +23,7 @@
 </head>
 <body>
 
-<!-- moved out of .hero — this now sits behind the ENTIRE page, not just the hero section -->
+<!-- moved out of .hero â€” this now sits behind the ENTIRE page, not just the hero section -->
 <video id="bg-video" autoplay muted loop playsinline>
   <source src="vids/loop.mp4" type="video/mp4">
 </video>
@@ -67,13 +72,13 @@
 
     <div class="car-grid">
 
-    <div class="car-card" data-id="mustang-gt" data-category="coupe" data-desc="The Garage's benchmark muscle coupe — big V8 power in a nimble, rear-drive body.">
+    <div class="car-card" data-id="mustang-gt" data-category="coupe" data-desc="The Garage's benchmark muscle coupe â€” big V8 power in a nimble, rear-drive body.">
       <img src="pics/gt.jpg" alt="Mustang GT">
       <div class="car-info">
         <h3>Mustang GT</h3>
-        <span class="car-plate">2023 · COUPE</span>
+        <span class="car-plate">2023 Â· COUPE</span>
           <div class="price">
-          <p class="car-meta">460 hp · rear-wheel drive</p>
+          <p class="car-meta">460 hp Â· rear-wheel drive</p>
             <p>$45,000</p>
         </div>
       </div>
@@ -83,9 +88,9 @@
       <img src="pics/911.jpg" alt="911 Carrera">
       <div class="car-info">
         <h3>911 Carrera</h3>
-        <span class="car-plate">2022 · SPORTS</span>
+        <span class="car-plate">2022 Â· SPORTS</span>
         <div class="price">
-        <p class="car-meta">379 hp · rear-wheel drive</p>
+        <p class="car-meta">379 hp Â· rear-wheel drive</p>
           <p>$105,000</p>
       </div>
       </div>
@@ -95,9 +100,9 @@
       <img src="pics/rav.jpg" alt="RAV4">
       <div class="car-info">
         <h3>RAV4</h3>
-        <span class="car-plate">2024 · SUV</span>
+        <span class="car-plate">2024 Â· SUV</span>
         <div class="price">
-        <p class="car-meta">203 hp · all-wheel drive</p>
+        <p class="car-meta">203 hp Â· all-wheel drive</p>
         <p>$32,000</p>
         </div>
       </div>
@@ -107,9 +112,9 @@
       <img src="pics/model.jpg" alt="Model 3" loading="lazy">
       <div class="car-info">
         <h3>Model 3</h3>
-        <span class="car-plate">2023 · SEDAN</span>
+        <span class="car-plate">2023 Â· SEDAN</span>
           <div class="price">
-          <p class="car-meta">283 hp · electric</p>
+          <p class="car-meta">283 hp Â· electric</p>
           <p>$42,000</p>
          </div>
       </div>
@@ -119,9 +124,9 @@
       <img src="pics/sclass.jpg" alt="Mercedes-Benz S-Class" loading="lazy">
       <div class="car-info">
         <h3>Mercedes-Benz AMG GT</h3>
-        <span class="car-plate">2023 · LUXURY</span>
+        <span class="car-plate">2023 Â· LUXURY</span>
         <div class="price">
-        <p class="car-meta">496 hp · all-wheel drive</p>
+        <p class="car-meta">496 hp Â· all-wheel drive</p>
           <p>$115,000</p>
       </div>
       </div>
@@ -131,9 +136,9 @@
       <img src="pics/ranger.jpg" alt="Range Rover Sport" loading="lazy">
       <div class="car-info">
         <h3>Range Rover Sport</h3>
-        <span class="car-plate">2023 · SUV</span>
+        <span class="car-plate">2023 Â· SUV</span>
         <div class="price">
-        <p class="car-meta">395 hp · all-wheel drive</p>
+        <p class="car-meta">395 hp Â· all-wheel drive</p>
           <p>$85,000</p>
       </div>
       </div>
@@ -143,9 +148,9 @@
       <img src="pics/civic.jpg" alt="Civic Type R" loading="lazy">
       <div class="car-info">
         <h3>Civic Type R</h3>
-        <span class="car-plate">2023 · HATCHBACK</span>
+        <span class="car-plate">2023 Â· HATCHBACK</span>
         <div class="price">
-        <p class="car-meta">315 hp · front-wheel drive</p>
+        <p class="car-meta">315 hp Â· front-wheel drive</p>
           <p>$44,000</p>
       </div>
       </div>
@@ -155,9 +160,9 @@
       <img src="pics/challenge.jpg" alt="Challenger R/T" loading="lazy">
       <div class="car-info">
         <h3>Challenger R/T</h3>
-        <span class="car-plate">2022 · MUSCLE</span>
+        <span class="car-plate">2022 Â· MUSCLE</span>
         <div class="price">
-        <p class="car-meta">375 hp · rear-wheel drive</p>
+        <p class="car-meta">375 hp Â· rear-wheel drive</p>
       <p>$40,000</p>
       </div>
       </div>
@@ -167,9 +172,9 @@
       <img src="pics/m4.jpg" alt="BMW M4" loading="lazy">
       <div class="car-info">
         <h3>BMW M4</h3>
-        <span class="car-plate">2023 · COUPE</span>
+        <span class="car-plate">2023 Â· COUPE</span>
         <div class="price">
-        <p class="car-meta">503 hp · all-wheel drive</p>
+        <p class="car-meta">503 hp Â· all-wheel drive</p>
       <p>$78,000</p>
       </div>
       </div>
@@ -179,9 +184,9 @@
       <img src="pics/audi.jpg" alt="Audi RS6 Avant" loading="lazy">
       <div class="car-info">
         <h3>Audi RS6 Avant</h3>
-        <span class="car-plate">2023 · WAGON</span>
+        <span class="car-plate">2023 Â· WAGON</span>
         <div class="price">
-        <p class="car-meta">591 hp · all-wheel drive</p>
+        <p class="car-meta">591 hp Â· all-wheel drive</p>
       <p>$122,000</p>
       </div>
       </div>
@@ -191,9 +196,9 @@
       <img src="pics/ford.jpg" alt="Ford Bronco" loading="lazy">
       <div class="car-info">
         <h3>Ford Bronco</h3>
-        <span class="car-plate">2023 · SUV</span>
+        <span class="car-plate">2023 Â· SUV</span>
         <div class="price">
-        <p class="car-meta">330 hp · four-wheel drive</p>
+        <p class="car-meta">330 hp Â· four-wheel drive</p>
       <p>$48,000</p>
       </div>
       </div>
@@ -202,10 +207,10 @@
     <div class="car-card" data-id="lambo-huracan" data-category="SUPERCAR" data-desc="Pure Italian theater. A screaming naturally aspirated V10 wrapped in sharp, aggressive bodywork.">
       <img src="pics/lambo.jpg" alt="Lamborghini Huracan" loading="lazy">
       <div class="car-info">
-        <h3>Lamborghini Huracán</h3>
-        <span class="car-plate">2022 · SUPERCAR</span>
+        <h3>Lamborghini HuracÃ¡n</h3>
+        <span class="car-plate">2022 Â· SUPERCAR</span>
         <div class="price">
-        <p class="car-meta">631 hp · all-wheel drive</p>
+        <p class="car-meta">631 hp Â· all-wheel drive</p>
       <p>$260,000</p>
       </div>
       </div>
